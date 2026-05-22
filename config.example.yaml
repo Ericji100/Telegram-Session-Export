@@ -1,0 +1,51 @@
+telegram:
+  api_id: YOUR_API_ID
+  api_hash: YOUR_API_HASH
+  session_name: my_session
+
+export:
+  output_dir: "output"
+  include_media: true
+  overwrite_existing_media: false
+
+media_filter:
+  skip_download:
+    # If enabled, matching media messages are exported to result.json but files are not downloaded
+    enabled: false
+    # File extensions to skip, for example .apk or .zip
+    extensions:
+      - ".apk"
+      - ".zip"
+      - ".rar"
+      - ".7z"
+      - ".exe"
+      - ".msi"
+    # Advanced: MIME types to skip. Leave empty if unsure.
+    mime_types: []
+    # Skip files larger than this many MB. Use null to disable size filtering.
+    max_file_size_mb: 300
+
+sync:
+  # First run without state.json will do full export if true, limited sync if false
+  full_export_on_first_run: true
+  # Days to backfill when full_export_on_first_run is false (not recommended)
+  backfill_days: 7
+  # Cooldown after scanning a batch of messages
+  cooldown_every_messages: 100
+  api_cooldown_seconds: 1
+  # Cooldown between configured chats
+  chat_cooldown_seconds: 5
+  # Retry a chat when Telegram/network connection is temporarily closed
+  chat_retry_count: 3
+  chat_retry_seconds: 10
+
+chats:
+  - name: "david"
+    entity: "@username_or_chat_id"
+    category: "personal"
+  - name: "test_group"
+    entity: -1001234567890
+    category: "groups"
+  - name: "test_channel"
+    entity: "@channel_username"
+    category: "channels"

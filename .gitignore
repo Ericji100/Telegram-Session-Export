@@ -1,0 +1,40 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+venv/
+env/
+.env
+
+# Telegram session files
+*.session
+*.session-journal
+
+# Configuration and state
+config.yaml
+state.json
+
+# Output and logs
+output/
+output_test/
+logs/
+*.log
+output.zip
+*.7z
+*.rar
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

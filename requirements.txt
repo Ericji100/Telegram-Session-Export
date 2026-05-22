@@ -1,0 +1,5 @@
+telethon
+pyyaml
+python-dotenv
+tqdm
+tzdata
